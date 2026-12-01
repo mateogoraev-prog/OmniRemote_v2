@@ -1,0 +1,37 @@
+name: OmniRemote
+options:
+  bundleIdPrefix: com.omni
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  OmniRemote:
+    type: application
+    platform: iOS
+    sources:
+      - path: .
+        includes:
+          - "ModelsAndDatabase.swift"
+          - "NetworkAndHardwareEngine.swift"
+          - "OmniRemoteApp.swift"
+        excludes:
+          - ".github/**"
+          - "project.yml"
+          - "README.md"
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: OmniRemote
+        CFBundleShortVersionString: "2.0"
+        CFBundleVersion: "20"
+        UILaunchScreen: {}
+        NSLocalNetworkUsageDescription: "Для подключения к интерактивным доскам, ТВ, кондиционерам и экранам по Wi-Fi."
+        NSBluetoothAlwaysUsageDescription: "Для подключения к электросамокатам и MIDI-клавиатурам по Bluetooth."
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.omni.remote.ultra
+        SWIFT_VERSION: "5.9"
+        CODE_SIGN_IDENTITY: ""
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGNING_ALLOWED: "NO"

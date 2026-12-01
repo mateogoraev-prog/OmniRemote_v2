@@ -258,7 +258,6 @@ final class OmniRemoteStore: ObservableObject {
         ]
 
         return [
-            // Базовый набор из таблицы / видео
             LibraryTemplate(
                 title: "Пресет из таблицы NEC (IrCode)",
                 category: "Универсальные / Таблицы",
@@ -267,7 +266,6 @@ final class OmniRemoteStore: ObservableObject {
                 defaultProtocol: "NEC",
                 commands: necTableCommands
             ),
-            // Экраны кинотеатров, проекторы, LED-стены
             LibraryTemplate(
                 title: "Экран кинотеатра / Моторизованный экран",
                 category: "Экраны и кинотеатры",
@@ -306,7 +304,6 @@ final class OmniRemoteStore: ObservableObject {
                     .init(name: "Яркость 40% (Кинозал)", address: "WALL-01", code: "SET BRIGHTNESS 40", protocolName: "TCP-ASCII", format: .asciiText, fileExtensionHint: ".txt", notes: "Режим затемнения")
                 ]
             ),
-            // Торговые автоматы (вендинг)
             LibraryTemplate(
                 title: "Торговый автомат (Снеки и напитки)",
                 category: "Торговые автоматы",
@@ -341,7 +338,6 @@ final class OmniRemoteStore: ObservableObject {
                     .init(name: "Подсветка ниши ВКЛ", address: "LOCK-01", code: "01 05 00 02 FF 00 2D FA", protocolName: "Modbus-RTU", format: .hex, fileExtensionHint: ".bin", notes: "LED-индикация выдачи")
                 ]
             ),
-            // Электросамокаты и электротранспорт
             LibraryTemplate(
                 title: "Электросамокат (Контроллер / Скутер)",
                 category: "Электросамокаты",
@@ -366,7 +362,6 @@ final class OmniRemoteStore: ObservableObject {
                     .init(name: "Запрос статуса BMS / АКБ", address: "SCOOT-02", code: "{\"action\":\"telemetry\",\"sensor\":\"bms\"}", protocolName: "JSON-RPC", format: .jsonPayload, fileExtensionHint: ".json", notes: "Вольтаж и заряд батареи")
                 ]
             ),
-            // Телевизоры, кондиционеры, свет, климат, аудио
             LibraryTemplate(
                 title: "Smart TV / Телевизор (Универсальный)",
                 category: "ТВ и мультимедиа",
@@ -645,7 +640,6 @@ struct EditDeviceSheet: View {
     @State private var connectionId: UUID?
     @State private var commands: [RemoteCommandItem]
 
-    // Single command builder
     @State private var cmdName = ""
     @State private var cmdAddress = "0x00FF"
     @State private var cmdCode = ""
@@ -654,7 +648,6 @@ struct EditDeviceSheet: View {
     @State private var cmdExtension = ".ir"
     @State private var cmdNotes = ""
 
-    // Bulk paste
     @State private var bulkText = ""
 
     private let availableIcons = [

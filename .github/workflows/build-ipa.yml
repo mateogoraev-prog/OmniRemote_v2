@@ -2,15 +2,18 @@ name: Build Unsigned IPA
 
 on:
   workflow_dispatch:
-  push:
-    branches: [ "main", "master" ]
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Verify project structure
+        run: |
+          ls -la
+          ls -la Sources
 
       - name: Install XcodeGen
         run: brew install xcodegen
